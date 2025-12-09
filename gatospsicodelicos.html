@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Gatos Psicodélicos</title>
+  <link rel="stylesheet" href="591156330_17842199769654230_70400575721000353_n.ico">
+  <style>
+    :root{
+      --bg:#070707;
+      --panel:#0f0f10;
+      --accent:#ff7b00; /* naranja gato */
+      --muted:#bdbdbd;
+      --glass: rgba(255,255,255,0.03);
+      --radius:18px;
+      --card-shadow: 0 10px 30px rgba(0,0,0,0.6);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial;
+      background: radial-gradient(1200px 400px at 10% 10%, rgba(255,123,0,0.06), transparent),
+                  radial-gradient(900px 300px at 90% 90%, rgba(0,0,0,0.2), transparent),
+                  var(--bg);
+      color: #eaeaea;
+      -webkit-font-smoothing:antialiased;
+      -moz-osx-font-smoothing:grayscale;
+      padding:40px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      min-height:100vh;
+    }
+
+    .wrap{
+      width:100%;
+      max-width:1000px;
+      border-radius:28px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      box-shadow: var(--card-shadow);
+      overflow:hidden;
+      display:grid;
+      grid-template-columns: 380px 1fr;
+      gap:24px;
+      padding:28px;
+      border:1px solid rgba(255,123,0,0.06);
+    }
+
+    /* SIDEBAR */
+    .sidebar{
+      background: linear-gradient(180deg, rgba(255,123,0,0.04), rgba(255,123,0,0.02));
+      border-radius:20px;
+      padding:26px;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:18px;
+      border:1px solid rgba(255,123,0,0.06);
+    }
+
+    .logo{
+      width:140px;
+      height:140px;
+      border-radius:50%;
+      background: conic-gradient(from 180deg at 50% 50%, rgba(255,123,0,0.25), rgba(0,0,0,0.08));
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      position:relative;
+      border:6px solid rgba(0,0,0,0.35);
+      box-shadow: 0 8px 30px rgba(255,123,0,0.06);
+      overflow:hidden;
+      animation: float 6s ease-in-out infinite;
+    }
+
+    .logo svg{width:80%;height:80%;filter:drop-shadow(0 6px 8px rgba(0,0,0,0.6));}
+
+    @keyframes float{
+      0%{transform:translateY(0)}
+      50%{transform:translateY(-8px)}
+      100%{transform:translateY(0)}
+    }
+
+    h1{
+      margin:0;
+      font-size:1.45rem;
+      color:var(--accent);
+      letter-spacing:0.8px;
+      text-align:center;
+    }
+
+    .tag{font-size:0.85rem;color:var(--muted);text-align:center}
+
+    .cta{
+      display:flex;gap:12px;margin-top:6px;
+    }
+
+    .btn{
+      appearance:none;border:0;outline:0;cursor:pointer;
+      padding:10px 16px;border-radius:12px;font-weight:700;
+      background:linear-gradient(180deg,var(--accent), #cc6200);
+      color:#050505;box-shadow: 0 8px 20px rgba(255,123,0,0.12);
+      transition:transform .18s ease, box-shadow .18s ease;
+      border:2px solid rgba(255,255,255,0.04);
+    }
+    .btn:active{transform:translateY(2px)}
+
+    .ghost{
+      background:transparent;color:var(--accent);border:2px solid rgba(255,123,0,0.18);
+    }
+
+    /* MAIN */
+    .main{
+      padding:18px 8px 8px 8px;
+      display:flex;flex-direction:column;gap:18px;
+    }
+
+    .card{
+      background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));
+      border-radius:var(--radius);
+      padding:18px;
+      border:1px solid rgba(255,123,0,0.04);
+      box-shadow: 0 6px 20px rgba(0,0,0,0.55);
+      transition: transform .35s cubic-bezier(.2,.9,.2,1), box-shadow .35s;
+    }
+    .card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,0.7)}
+
+    .subtitle{color:var(--accent);font-weight:700;margin-bottom:8px}
+
+    /* Sobre Nosotros */
+    .about p{font-size:1.05rem;line-height:1.4;color:#e9e9e9}
+
+    /* Join section */
+    .join{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+    .join .text{flex:1}
+
+    /* Footer small */
+    .contacts{display:flex;flex-direction:column;gap:6px;color:var(--muted);font-size:0.95rem}
+
+    /* floating neon lines */
+    .neon{
+      position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen;opacity:0.12
+    }
+
+    /* responsive */
+    @media (max-width:900px){
+      .wrap{grid-template-columns:1fr; padding:18px}
+      .sidebar{flex-direction:row;justify-content:space-between;padding:14px}
+      .logo{width:96px;height:96px}
+    }
+
+    /* small micro interactions */
+    .pulse{animation:pulse 2.4s infinite}
+    @keyframes pulse{0%{transform:scale(1)}50%{transform:scale(1.04)}100%{transform:scale(1)}}
+
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="sidebar">
+      <div style="display:flex;flex-direction:column;align-items:center;gap:8px">
+        <div class="logo" aria-hidden="true">
+          <!-- simple cat icon -->
+          <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <path d="M12 2c.9 0 2.2 1 3 2s.8 3 0 4c.8.7 1 1.8 1 3 0 3-2 6-5 6s-5-3-5-6c0-1.2.2-2.3 1-3-1-1 0-3 1-4s2.1-2 3-2z" fill="black" opacity="0.12"/>
+            <path d="M6 8c-1.2 0-2 1.6-2 3 0 3 3 7 8 7s8-4 8-7c0-1.4-.8-3-2-3s-2 1-3 1-2-1-3-1-2 1-3 1-1.8-1-3-1z" stroke="black" stroke-opacity="0.15" stroke-width="0.6"/>
+            <path d="M9.5 11.5c.8.8 2.2.8 3 0" stroke="var(--accent)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="9" cy="9" r="0.9" fill="#111"/>
+            <circle cx="15" cy="9" r="0.9" fill="#111"/>
+          </svg>
+        </div>
+        <h1>Gatos Psicodélicos</h1>
+        <div class="tag">rock nacional por pibes de 12 y 13 años</div>
+        <div class="cta">
+          <button class="btn" id="instaBtn">Ir al Instagram</button>
+          <button class="btn ghost" id="joinBtn">Quiero sumarme</button>
+        </div>
+      </div>
+
+      <div style="width:100%;display:flex;flex-direction:column;align-items:center;gap:10px;margin-top:8px">
+        <div class="card" style="width:100%;text-align:center;padding:12px">
+          <div style="font-weight:700;color:var(--accent)">¿Queres ser parte?</div>
+          <div style="color:var(--muted);margin-top:6px">Buscamos: cantante, saxofonista y bajista. Todas las edades 12-14 bienvenidas.</div>
+        </div>
+        <div class="card contacts" style="width:100%;text-align:left;padding:12px">
+          <div style="font-weight:700;color:var(--accent);margin-bottom:6px">Contactos</div>
+          <div>Correo Electrónico: <strong style="color:#fff">gatos.psicodelicos0@gmail.com</strong></div>
+          <div>Número: <strong style="color:#fff">+54 11 5485-8969</strong></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="main">
+      <div class="card about">
+        <div class="subtitle">Sobre Nosotros</div>
+        <p>somos una banda de rock echa por pibes de 12 y 13 años<br>(tenemos futuro)</p>
+      </div>
+
+      <div class="card">
+        <div class="subtitle">¿Queres ser parte?</div>
+        <div class="join">
+          <div class="text">Estamos buscando cantante, saxofonista y bajista para completar la banda.</div>
+          <div style="display:flex;flex-direction:column;gap:8px;align-items:flex-end">
+            <button class="btn pulse" id="joinNow">Sumate ahora</button>
+            <a href="https://www.instagram.com/gatos.psicodelicos/" target="_blank" style="text-decoration:none;font-size:0.9rem;color:var(--muted);">Ver Instagram</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="card" style="display:flex;justify-content:space-between;align-items:center;gap:12px">
+        <div>
+          <div style="font-weight:700;color:var(--accent)">Próximos pasos</div>
+          <div style="color:var(--muted);margin-top:6px">Hacemos ensayos semanales en el garaje del barrio. Si te interesa, mandanos mensaje y coordinamos prueba.</div>
+        </div>
+        <div style="text-align:right;color:var(--muted)">
+          <div style="font-size:0.8rem">Tema: sin temas aún</div>
+          <div style="font-size:0.8rem;margin-top:8px">Estado: buscando integrantes</div>
+        </div>
+      </div>
+
+      <footer style="text-align:center;color:var(--muted);padding:6px 0;font-size:0.9rem">
+        <div>Correo: <strong style="color:#fff">gatos.psicodelicos0@gmail.com</strong> • Tel: <strong style="color:#fff">+54 11 5485-8969</strong></div>
+        <div style="margin-top:6px;opacity:0.6;font-size:0.8rem">© Gatos Psicodélicos — Hecho con ganas y mucho ruido</div>
+      </footer>
+    </div>
+
+    <svg class="neon" viewBox="0 0 800 400" preserveAspectRatio="none">
+      <defs>
+        <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+          <stop offset="0%" stop-color="rgba(255,123,0,0.14)" />
+          <stop offset="100%" stop-color="rgba(255,123,0,0.02)" />
+        </linearGradient>
+      </defs>
+      <path d="M0 300 C120 240 260 360 400 300 C540 240 680 360 800 300 L800 400 L0 400 Z" fill="url(#g)"></path>
+    </svg>
+  </div>
+
+  <script>
+    // botones
+    document.getElementById('instaBtn').addEventListener('click', ()=>{
+      window.open('https://www.instagram.com/gatos.psicodelicos/','_blank');
+    });
+
+    document.getElementById('joinBtn').addEventListener('click', ()=>{
+      // suavemente scrollea a la sección join
+      const join = document.querySelector('.join');
+      join.scrollIntoView({behavior:'smooth',block:'center'});
+      join.style.borderRadius = '14px';
+      join.animate([{transform:'scale(1)'},{transform:'scale(1.02)'},{transform:'scale(1)'}],{duration:500});
+    });
+
+    document.getElementById('joinNow').addEventListener('click', ()=>{
+      // abrir instagram y mostrar modal pequeño
+      window.open('https://docs.google.com/forms/d/e/1FAIpQLScvDK77qLAmyf6a1KAob3OWWYaYV6YHKm8J0ALzksx1jYhRvg/viewform?usp=header','_blank');
+      const old = document.createElement('div');
+      old.style.position='fixed';old.style.left=0;old.style.top=0;old.style.right=0;old.style.bottom=0;
+      old.style.display='flex';old.style.alignItems='center';old.style.justifyContent='center';
+      old.style.background='rgba(0,0,0,0.6)';old.style.zIndex=9999;borderRadius='12px';
+      old.innerHTML = `<div style="background:var(--panel);padding:18px;border-radius:12px;border:1px solid rgba(255,123,0,0.08);box-shadow:var(--card-shadow);color:#fff;min-width:260px;text-align:center">Gracias! Te llevamos al Instagram<br><div style=\"margin-top:10px;\"><button id=\"okok\" style=\"padding:8px 12px;border-radius:8px;border:0;background:var(--accent);color:#050505;cursor:pointer\">Perfecto</button></div></div>`;
+      document.body.appendChild(old);
+      document.getElementById('okok').addEventListener('click', ()=>old.remove());
+    });
+  </script>
+</body>
+</html>
